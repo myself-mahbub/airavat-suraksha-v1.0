@@ -729,3 +729,4 @@ The links below are manufacturer, government, official project or library docume
 
 For the vibration module, buzzer, battery, panel, charge controller, regulators and exact ESP32-CAM breakout, the official datasheets cannot be selected until the model numbers are known. Add the matching manufacturer documents to this reference table after procurement; do not substitute generic seller specifications. For battery and installation safety, follow the selected manufacturer's instructions and the approved site-specific electrical design.
 
+
