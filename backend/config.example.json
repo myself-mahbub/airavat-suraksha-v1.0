@@ -1,0 +1,69 @@
+{
+  "mode": "simulation",
+  "node_id": "N01",
+  "site_label": "approved-site-01",
+  "firmware_version": "0.2.0",
+  "surveyed_location": [26.4832, 89.5271],
+  "serial": {
+    "port": "AUTO",
+    "baud": 115200,
+    "auto_discover": true,
+    "reconnect_interval_s": 3.0,
+    "read_timeout_s": 0.5
+  },
+  "camera": {
+    "base_url": "http://192.168.4.1",
+    "auth_token": "REPLACE_WITH_LOCAL_TOKEN",
+    "timeout_s": 5.0,
+    "max_retries": 2,
+    "max_bytes": 2097152,
+    "captures_dir": "captures",
+    "retention_days": 14
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "auth_token": "REPLACE_WITH_REVIEW_TOKEN",
+    "rate_limit_per_min": 60,
+    "max_body_bytes": 65536
+  },
+  "alerts": {
+    "authorized_recipients": ["+910000000000"],
+    "max_sms_retries": 3,
+    "sms_backoff_base_s": 15.0,
+    "sms_expiry_s": 900.0,
+    "stale_alert_s": 120.0,
+    "test_mode": true
+  },
+  "buzzer": {
+    "policy_approved": false,
+    "duration_s": 5.0,
+    "max_duration_s": 10.0,
+    "cooldown_s": 30.0,
+    "low_battery_interlock_v": 11.5
+  },
+  "detection": {
+    "vib_threshold": 3,
+    "imu_residual_threshold": 1.5,
+    "tof_max_mm": 3500,
+    "cooldown_s": 30.0,
+    "review_timeout_s": 120.0,
+    "low_battery_v": 11.5,
+    "heartbeat_timeout_s": 15.0
+  },
+  "database": {
+    "path": "backend/data/airavat.db",
+    "backup_dir": "backups",
+    "retention_days": 90
+  },
+  "classifier": {
+    "enabled": false,
+    "backend": "none",
+    "model_path": "",
+    "confidence_threshold": 0.65
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "airavat.log"
+  }
+}

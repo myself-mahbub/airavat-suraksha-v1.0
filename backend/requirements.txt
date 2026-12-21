@@ -1,0 +1,5 @@
+pyserial>=3.5,<4.0
+# Optional local CV classifier dependencies (human verification works without these):
+# pillow>=10.0.0
+# torch>=2.0.0
+# torchvision>=0.15.0

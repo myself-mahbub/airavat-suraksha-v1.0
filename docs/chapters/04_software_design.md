@@ -14,21 +14,9 @@ Develop separate firmware for the main ESP32 and ESP32-CAM. Use Arduino C++ for 
 5. Record IDE, board core, compiler and library versions in the project repository. Do not commit Wi-Fi credentials or recipient numbers.
 
 ## PlatformIO setup
-Install VS Code and the PlatformIO extension (or PlatformIO Core). Create a project with separate environments for controller and camera. Example controller configuration, with dependency versions intentionally not fixed until compatibility testing:
+Install VS Code and the PlatformIO extension (or PlatformIO Core). The repository includes `esp32/platformio.ini` with pinned compatible platform (`espressif32 @ 6.9.0`) and library versions (`pololu/VL53L1X @ 1.3.1`, `adafruit/Adafruit MPU6050 @ 2.2.9`, `mikalhart/TinyGPSPlus @ 1.1.0`) to build `esp32/controller.ino` and `esp32/camera.ino` independently without conflicting `setup()`/`loop()` definitions. See `esp32/README.md` for Arduino IDE instructions.
 
-```ini
-[env:controller]
-platform = espressif32
-board = esp32dev
-framework = arduino
-monitor_speed = 115200
-lib_deps =
-    pololu/VL53L1X
-    adafruit/Adafruit MPU6050
-    mikalhart/TinyGPSPlus
-```
-
-Use `pio run`, `pio run -t upload` and `pio device monitor`. Verify dependency identifiers and pin versions after first successful compilation. Keep controller and camera source trees separated using project directories or explicit build filters. The Espressif camera driver is included with the Arduino ESP32 core; verify the selected environment.
+Use `pio run -e controller`, `pio run -e camera`, `pio run -e controller -t upload`, and `pio device monitor`. Note that the current software architecture is **Python-assisted**: the ESP32 controller handles physical sensor acquisition and safety-interlocked actuators, while `backend/main.py` on the Python host runs event detection, SQLite persistence, camera capture, human review, and alert policy.
 
 ## Libraries
 | Library | Role |
@@ -107,13 +95,13 @@ Use nonblocking timers and watchdog recovery. Store event IDs and send status be
 
 ## Documentation navigation
 
-- [01 — Project Overview](01_PROJECT_OVERVIEW.md)
-- [02 — Technology And Components](02_TECHNOLOGY_AND_COMPONENTS.md)
-- [03 — Hardware Design](03_HARDWARE_DESIGN.md)
-- [04 — Software And Programming](04_SOFTWARE_AND_PROGRAMMING.md) (this chapter)
-- [05 — System Architecture And Workflow](05_SYSTEM_ARCHITECTURE_AND_WORKFLOW.md)
-- [06 — Implementation And Development](06_IMPLEMENTATION_AND_DEVELOPMENT.md)
-- [07 — Testing And Performance](07_TESTING_AND_PERFORMANCE.md)
-- [08 — Safety Maintenance And Ethics](08_SAFETY_MAINTENANCE_AND_ETHICS.md)
-- [09 — Future Scope And Expansion](09_FUTURE_SCOPE_AND_EXPANSION.md)
-- [10 — Project Timeline Conclusion And References](10_PROJECT_TIMELINE_CONCLUSION_AND_REFERENCES.md)
+- [01 — Project Overview](01_project_overview.md)
+- [02 — Technology And Components](02_technology.md)
+- [03 — Hardware Design](03_hardware_design.md)
+- [04 — Software And Programming](04_software_design.md) (this chapter)
+- [05 — System Architecture And Workflow](05_architecture.md)
+- [06 — Implementation And Development](06_implementation.md)
+- [07 — Testing And Performance](07_testing.md)
+- [08 — Safety Maintenance And Ethics](08_safety.md)
+- [09 — Future Scope And Expansion](09_future_scope.md)
+- [10 — Project Timeline Conclusion And References](10_conclusion.md)

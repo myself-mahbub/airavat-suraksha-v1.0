@@ -63,7 +63,7 @@ Do not power SIM800L from an ESP32 3.3 V pin or an arbitrary 5 V adapter. Provid
 Use a charge controller rated for the selected panel open-circuit voltage, charge current and battery chemistry. Use a protected battery pack with compatible BMS/protection, overcurrent fuse near the battery, disconnect switch, reverse-polarity protection and low-voltage cutoff. A BMS is not a substitute for a charge controller. Verify charging temperature limits, cable ratings, battery ventilation requirements and simultaneous charge/load behavior. Do not assemble unprotected loose lithium cells for field installation.
 
 ### Energy sizing method
-Measure average and peak loads in standby, camera capture, modem registration, SMS and alert states. Convert each to watt-hours (Wh): `energy = voltage × current × hours`. Sum daily load energy, including standby and converter losses; avoid double-counting losses if measured at battery input.
+Measure average and peak loads in standby, camera capture, modem registration, SMS and alert states. **If the Python-capable host is part of a field-deployed node, its continuous power draw (e.g., SBC/laptop rail) must be explicitly measured and included in the daily Wh budget.** Convert each to watt-hours (Wh): `energy = voltage × current × hours`. Sum daily load energy, including standby and converter losses; avoid double-counting losses if measured at battery input.
 
 Illustrative example only (not a project measurement): a 2 W average load uses 48 Wh/day. For two days of autonomy, 80% usable battery fraction and 90% discharge-path efficiency, nominal storage is `48 × 2 / (0.8 × 0.9) = 133.3 Wh`. At nominal 12.8 V this corresponds to about 10.4 Ah before extra margin. With 3 equivalent peak-sun hours and 70% solar-to-load efficiency, theoretical panel size is `48 / (3 × 0.7) = 22.9 W`, before recharge and seasonal margin. Every example assumption is **To Be Verified**; this is not a procurement recommendation.
 
@@ -75,13 +75,13 @@ Check continuity, polarity, shorts, fuse selection, connector retention, rail vo
 
 ## Documentation navigation
 
-- [01 — Project Overview](01_PROJECT_OVERVIEW.md)
-- [02 — Technology And Components](02_TECHNOLOGY_AND_COMPONENTS.md)
-- [03 — Hardware Design](03_HARDWARE_DESIGN.md) (this chapter)
-- [04 — Software And Programming](04_SOFTWARE_AND_PROGRAMMING.md)
-- [05 — System Architecture And Workflow](05_SYSTEM_ARCHITECTURE_AND_WORKFLOW.md)
-- [06 — Implementation And Development](06_IMPLEMENTATION_AND_DEVELOPMENT.md)
-- [07 — Testing And Performance](07_TESTING_AND_PERFORMANCE.md)
-- [08 — Safety Maintenance And Ethics](08_SAFETY_MAINTENANCE_AND_ETHICS.md)
-- [09 — Future Scope And Expansion](09_FUTURE_SCOPE_AND_EXPANSION.md)
-- [10 — Project Timeline Conclusion And References](10_PROJECT_TIMELINE_CONCLUSION_AND_REFERENCES.md)
+- [01 — Project Overview](01_project_overview.md)
+- [02 — Technology And Components](02_technology.md)
+- [03 — Hardware Design](03_hardware_design.md) (this chapter)
+- [04 — Software And Programming](04_software_design.md)
+- [05 — System Architecture And Workflow](05_architecture.md)
+- [06 — Implementation And Development](06_implementation.md)
+- [07 — Testing And Performance](07_testing.md)
+- [08 — Safety Maintenance And Ethics](08_safety.md)
+- [09 — Future Scope And Expansion](09_future_scope.md)
+- [10 — Project Timeline Conclusion And References](10_conclusion.md)

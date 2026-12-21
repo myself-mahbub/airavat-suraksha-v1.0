@@ -46,7 +46,8 @@ Measure current and voltage at battery input/output and integrate Wh over time. 
 | False alerts per node-day | False verified alerts / monitored node-days |
 | Candidate trigger rate | Candidate events / monitored hours |
 | Verification coverage | Events with usable decision / candidate events |
-| SMS delivery rate | Unique alerts received / unique alerts intended for delivery |
+| SMS submission rate | Unique alerts accepted by modem (`SUBMITTED` + `DELIVERED`) / unique alerts intended for delivery |
+| SMS delivery rate | Unique alerts with confirmed recipient receipt (`DELIVERED`) / unique alerts intended for delivery (reported separately from submission; `0` or `N/A` when delivery receipts are unavailable) |
 | Alert latency | Recipient receipt time minus ground-truth event time; report median, p95 and maximum |
 | Availability | Healthy monitoring time / scheduled monitoring time |
 | Battery autonomy | Hours of operation before safe low-voltage cutoff |
@@ -75,13 +76,13 @@ Record test ID, date, operator, firmware commit, hardware revision, setup, envir
 
 ## Documentation navigation
 
-- [01 — Project Overview](01_PROJECT_OVERVIEW.md)
-- [02 — Technology And Components](02_TECHNOLOGY_AND_COMPONENTS.md)
-- [03 — Hardware Design](03_HARDWARE_DESIGN.md)
-- [04 — Software And Programming](04_SOFTWARE_AND_PROGRAMMING.md)
-- [05 — System Architecture And Workflow](05_SYSTEM_ARCHITECTURE_AND_WORKFLOW.md)
-- [06 — Implementation And Development](06_IMPLEMENTATION_AND_DEVELOPMENT.md)
-- [07 — Testing And Performance](07_TESTING_AND_PERFORMANCE.md) (this chapter)
-- [08 — Safety Maintenance And Ethics](08_SAFETY_MAINTENANCE_AND_ETHICS.md)
-- [09 — Future Scope And Expansion](09_FUTURE_SCOPE_AND_EXPANSION.md)
-- [10 — Project Timeline Conclusion And References](10_PROJECT_TIMELINE_CONCLUSION_AND_REFERENCES.md)
+- [01 — Project Overview](01_project_overview.md)
+- [02 — Technology And Components](02_technology.md)
+- [03 — Hardware Design](03_hardware_design.md)
+- [04 — Software And Programming](04_software_design.md)
+- [05 — System Architecture And Workflow](05_architecture.md)
+- [06 — Implementation And Development](06_implementation.md)
+- [07 — Testing And Performance](07_testing.md) (this chapter)
+- [08 — Safety Maintenance And Ethics](08_safety.md)
+- [09 — Future Scope And Expansion](09_future_scope.md)
+- [10 — Project Timeline Conclusion And References](10_conclusion.md)

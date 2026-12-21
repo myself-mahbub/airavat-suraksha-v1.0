@@ -109,13 +109,13 @@ A heartbeat/health message is proposed for future field operations. Silence may 
 
 ## Documentation navigation
 
-- [01 — Project Overview](01_PROJECT_OVERVIEW.md)
-- [02 — Technology And Components](02_TECHNOLOGY_AND_COMPONENTS.md)
-- [03 — Hardware Design](03_HARDWARE_DESIGN.md)
-- [04 — Software And Programming](04_SOFTWARE_AND_PROGRAMMING.md)
-- [05 — System Architecture And Workflow](05_SYSTEM_ARCHITECTURE_AND_WORKFLOW.md) (this chapter)
-- [06 — Implementation And Development](06_IMPLEMENTATION_AND_DEVELOPMENT.md)
-- [07 — Testing And Performance](07_TESTING_AND_PERFORMANCE.md)
-- [08 — Safety Maintenance And Ethics](08_SAFETY_MAINTENANCE_AND_ETHICS.md)
-- [09 — Future Scope And Expansion](09_FUTURE_SCOPE_AND_EXPANSION.md)
-- [10 — Project Timeline Conclusion And References](10_PROJECT_TIMELINE_CONCLUSION_AND_REFERENCES.md)
+- [01 — Project Overview](01_project_overview.md)
+- [02 — Technology And Components](02_technology.md)
+- [03 — Hardware Design](03_hardware_design.md)
+- [04 — Software And Programming](04_software_design.md)
+- [05 — System Architecture And Workflow](05_architecture.md) (this chapter)
+- [06 — Implementation And Development](06_implementation.md)
+- [07 — Testing And Performance](07_testing.md)
+- [08 — Safety Maintenance And Ethics](08_safety.md)
+- [09 — Future Scope And Expansion](09_future_scope.md)
+- [10 — Project Timeline Conclusion And References](10_conclusion.md)
